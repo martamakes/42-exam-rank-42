@@ -24,6 +24,7 @@ while true; do
     echo "6. Run Test Client"
     echo "7. Check rendu directory"
     echo "8. Check for memory leaks (manual check)"
+    echo "9. Run Full Test (messages between clients)"
     echo "0. Exit"
     echo ""
     
@@ -110,6 +111,18 @@ while true; do
             echo ""
             echo -e "${YELLOW}Note: For file descriptor leaks, use lsof command:${NC}"
             echo "lsof -p [pid]"
+            echo ""
+            read -p "Press Enter to continue..."
+            clear
+            ;;
+        9)
+            clear
+            echo -e "${BLUE}============== FULL TEST ==============${NC}"
+            if [ -f "../rendu/mini_serv.c" ]; then
+                python3 tester/full_test.py ../rendu/mini_serv.c
+            else
+                echo -e "${RED}mini_serv.c not found in rendu directory!${NC}"
+            fi
             echo ""
             read -p "Press Enter to continue..."
             clear
